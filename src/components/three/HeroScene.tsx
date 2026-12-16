@@ -85,7 +85,7 @@ export default function HeroScene() {
       <Canvas
         frameloop={!visible ? "never" : reduced ? "demand" : "always"}
         dpr={[1, lite ? 1.5 : 2]}
-        camera={{ position: [0, 0, 6.5], fov: 45 }}
+        camera={{ position: [0, 0, 8], fov: 45 }}
         gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}
       >
         <PerformanceMonitor onDecline={() => setLite(true)} />
