@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Utilities are !important so Tailwind classes (e.g. responsive `hidden`) always beat Ant Design styles. */
+@import "tailwindcss" important;
 
 @theme {
   --color-brand: #239079;
@@ -6,18 +7,102 @@
   --color-teal: #06555E;
   --color-ink: #0B1613;
   --color-cream: #F5F4EF;
-  --color-offwhite: #F7F9F7;
+  --color-offwhite: #FAFAF7;
   --font-sans: "Nunito Variable", system-ui, sans-serif;
   --font-serif: "Libre Baskerville", Georgia, serif;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { background: var(--color-offwhite); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { background: var(--color-offwhite); color: var(--color-ink); font-weight: 400; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 
-.container-x { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: 16px; }
-@media (min-width: 768px) { .container-x { padding-inline: 32px; } }
+/* Editorial headings: regular-weight serif, never bold */
+h1, h2, h3, .ant-typography h1, .ant-typography h2, .ant-typography h3, h1.ant-typography, h2.ant-typography, h3.ant-typography {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15 !important;
+}
+/* Italic accent inside headings */
+.accent { font-style: italic; color: var(--color-brand); }
 
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-brand); }
+.container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .container-x { padding-inline: 40px; } }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+/* Small label above headings: thin rule + letterspaced text */
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--color-brand); }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+
+/* Fluid type */
+.h-display { font-size: clamp(34px, 5.4vw, 68px) !important; }
+.h-section { font-size: clamp(28px, 3.8vw, 48px) !important; }
+.lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: rgba(11,22,19,.62); }
+
+/* Light, airy hero background with soft brand washes */
+.bg-airy {
+  background:
+    radial-gradient(700px 500px at 85% 15%, rgba(148,219,200,.45), transparent 65%),
+    radial-gradient(600px 420px at 5% 95%, rgba(35,144,121,.12), transparent 60%),
+    linear-gradient(180deg, #F5F4EF 0%, #FAFAF7 100%);
+}
+.bg-ink-soft {
+  background:
+    radial-gradient(800px 500px at 90% 0%, rgba(35,144,121,.28), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(148,219,200,.10), transparent 60%),
+    #0B1613;
+}
+
+/* Arched photo frame */
+.arch { border-radius: 999px 999px 32px 32px; }
+
+/* Hairline grid texture */
+.grid-lines {
+  background-image: linear-gradient(rgba(11,22,19,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,19,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Giant outlined wordmark in the footer */
+.wordmark { font-family: var(--font-serif); font-size: clamp(56px, 15vw, 220px); line-height: .9; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px rgba(148,219,200,.35); white-space: nowrap; user-select: none; }
+
+/* ---------- 3D scroll reveal ---------- */
+.reveal { opacity: 0; transform: perspective(1200px) translate3d(0, 40px, -60px) rotateX(10deg); transform-origin: 50% 100%;
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.stage-3d { perspective: 1400px; }
+
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 45%, transparent 60%);
+  transform: translateX(-100%); transition: transform .9s ease; }
+.shine:hover::after { transform: translateX(100%); }
+
+/* ---------- Floating glass navbar (Ant Design Menu as pills) ---------- */
+.nav-pill.ant-menu-horizontal { border: 0 !important; line-height: 40px !important; gap: 2px; }
+.nav-pill.ant-menu-horizontal > .ant-menu-item { padding-inline: 16px !important; margin: 0 !important; top: 0 !important; border-radius: 999px; font-weight: 500; }
+.nav-pill.ant-menu-horizontal > .ant-menu-item::after { display: none !important; }
+.nav-pill.ant-menu-horizontal > .ant-menu-item-selected { background: #0B1613 !important; }
+.nav-pill.ant-menu-horizontal > .ant-menu-item-selected a { color: #fff !important; }
+
+/* Drawer menu: big editorial links */
+.drawer-menu.ant-menu-inline { border: 0 !important; background: transparent !important; }
+.drawer-menu.ant-menu-inline > .ant-menu-item { height: 60px !important; line-height: 60px !important; margin-inline: 0 !important; width: 100% !important; padding-inline: 16px !important; }
+
+/* Ant Design polish */
+.ant-card { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .3s ease; }
+.ant-card-hoverable:hover { box-shadow: 0 30px 60px -30px rgba(6,85,94,.28) !important; }
+.ant-card .ant-card-head-title { font-weight: 500; }
+.hero-carousel .slick-dots { bottom: 20px !important; }
+.ant-anchor-wrapper .ant-anchor-link-title { white-space: normal !important; }
+.ant-btn { letter-spacing: .01em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Slowly rotating circular badge */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 22s linear infinite; }
